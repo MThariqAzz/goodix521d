@@ -1,8 +1,20 @@
-# goodix521d
+# goodix521d 🦀
+
+[![Written in Rust](https://img.shields.io/badge/written%20in-Rust-orange?logo=rust)](https://www.rust-lang.org)
+[![License: LGPL-2.1+](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue)](LICENSE)
+[![AUR](https://img.shields.io/aur/version/goodix521d)](https://aur.archlinux.org/packages/goodix521d)
 
 A Rust driver for the **Goodix 27c6:521d** fingerprint reader, which sits in the power button of ASUS ROG laptops such as the Zephyrus G14 GA401Q. It is a drop-in replacement for fprintd's daemon. It serves the same `net.reactivated.Fprint` D-Bus API, so the stock clients keep working: `pam_fprintd` (SDDM, GDM, lock screens, sudo), `fprintd-enroll`, `fprintd-verify` and `fprintd-list`.
 
 Stock libfprint does not support this sensor.
+
+### Why Rust 🦀
+
+The whole driver is Rust, from the USB protocol to the daemon: framing, pairing and firmware signing, the TLS session, image decoding, **fingerprint matching** and the D-Bus service.
+
+* **No OpenCV, no libfprint, no Python.** The SIFT feature extractor and RANSAC matcher are written from scratch in safe Rust, and they produce the same keypoints as OpenCV 5.1.
+* **Memory-safe code running as root.** This daemon handles biometric data and an encryption key, so it should not be a C program parsing USB input.
+* **One small binary** (~4.6 MB) plus the system `libusb` and OpenSSL libraries, used for USB access and the TLS-PSK channel. D-Bus is handled by [zbus](https://github.com/dbus2/zbus), which is also pure Rust.
 
 > ⚠️ **Read before using.** Pairing **erases and reflashes the sensor's firmware**, and it **replaces the sensor's factory key for good**, so Windows Hello will need re-pairing if you go back to Windows. This has been tested on one GA401QE, going from firmware 10019 to 10034. The IAP bootloader is never written, so an interrupted pairing can be rerun. Still, use it at your own risk.
 

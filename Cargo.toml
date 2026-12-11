@@ -2,6 +2,11 @@
 name = "goodix-521d"
 version = "0.1.0"
 edition = "2024"
+description = "Pure-Rust driver and fprintd-compatible daemon for the Goodix 27c6:521d fingerprint reader"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/dapex/goodix521d"
+keywords = ["fingerprint", "fprintd", "goodix", "biometrics", "linux"]
+categories = ["hardware-support", "authentication"]
 
 [[bin]]
 name = "goodix521d"
