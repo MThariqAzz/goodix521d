@@ -1,10 +1,10 @@
-# Maintainer: dapex <dapex@users.noreply.github.com>
+# Maintainer: MThariqAzz <177160295+MThariqAzz@users.noreply.github.com>
 pkgname=goodix521d
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Goodix 27c6:521d fingerprint driver for ASUS ROG laptops, written in Rust (fprintd-compatible daemon, pure-Rust SIFT matcher)"
 arch=('x86_64')
-url="https://github.com/dapex/goodix521d"
+url="https://github.com/MThariqAzz/goodix521d"
 license=('LGPL-2.1-or-later')
 depends=('fprintd' 'libusb' 'openssl' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'libarchive')
