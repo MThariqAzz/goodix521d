@@ -34,7 +34,15 @@ The sensor key and the enrolled prints are stored in `/var/lib/fprint/goodix521d
 ## Install (Arch / AUR)
 
 ```sh
-paru -S goodix521d        # or: yay -S goodix521d
+paru -S goodix521d        # or: yay -S goodix521d   (once it is on the AUR)
+```
+
+Until then, build the same package from this repository:
+
+```sh
+git clone https://github.com/MThariqAzz/goodix521d
+cd goodix521d/packaging/aur
+makepkg -si
 ```
 
 The package depends on `fprintd` and installs a systemd drop-in that makes `fprintd.service` run `goodix521d daemon`. It also downloads ASUS's official driver package at build time and extracts firmware `GFUSB_GM168SEC_APP_10034` from it. The firmware is checked against SHA-256 pins and is never redistributed.
