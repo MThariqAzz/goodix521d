@@ -13,7 +13,7 @@ _asus=FingerprintWBFUSB_ROG_Goodix_Z_V3.0.21.290_28602_2.exe
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_asus::https://dlcdnets.asus.com/pub/ASUS/GamingNB/Image/Driver/BiometricAuthentication/28602/$_asus")
 noextract=("$_asus")
-sha256sums=('SKIP'
+sha256sums=('df307558e712c871ecab943df016f06839548d5f48de7b9393ae07af779cf666'
             'bd62ba4b631bb5060fa1fefbe000242646ed7378ff3beddde26f056a37c6e5fb')
 
 _srcdir() { echo "$srcdir/$pkgname-$pkgver"; }

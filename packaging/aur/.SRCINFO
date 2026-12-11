@@ -16,7 +16,7 @@ pkgbase = goodix521d
 	noextract = FingerprintWBFUSB_ROG_Goodix_Z_V3.0.21.290_28602_2.exe
 	source = goodix521d-0.1.0.tar.gz::https://github.com/MThariqAzz/goodix521d/archive/refs/tags/v0.1.0.tar.gz
 	source = FingerprintWBFUSB_ROG_Goodix_Z_V3.0.21.290_28602_2.exe::https://dlcdnets.asus.com/pub/ASUS/GamingNB/Image/Driver/BiometricAuthentication/28602/FingerprintWBFUSB_ROG_Goodix_Z_V3.0.21.290_28602_2.exe
-	sha256sums = SKIP
+	sha256sums = df307558e712c871ecab943df016f06839548d5f48de7b9393ae07af779cf666
 	sha256sums = bd62ba4b631bb5060fa1fefbe000242646ed7378ff3beddde26f056a37c6e5fb
 
 pkgname = goodix521d
