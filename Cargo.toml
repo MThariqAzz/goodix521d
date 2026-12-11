@@ -1,0 +1,21 @@
+[package]
+name = "goodix-521d"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "goodix521d"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[dependencies]
+anyhow = "1.0.105"
+ctrlc = "3.5.4"
+nix = { version = "0.32.0", features = ["user"] }
+openssl = "0.10.82"
+rusb = "0.9.4"
+serde = "1.0.230"
+zbus = "5"

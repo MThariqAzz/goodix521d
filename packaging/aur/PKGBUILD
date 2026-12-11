@@ -1,0 +1,57 @@
+# Maintainer: dapex <dapex@users.noreply.github.com>
+pkgname=goodix521d
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Rust driver and fprintd-compatible daemon for the Goodix 27c6:521d fingerprint reader (ASUS ROG)"
+arch=('x86_64')
+url="https://github.com/dapex/goodix521d"
+license=('LGPL-2.1-or-later')
+depends=('fprintd' 'libusb' 'openssl' 'gcc-libs' 'glibc')
+makedepends=('cargo' 'libarchive')
+install=goodix521d.install
+_asus=FingerprintWBFUSB_ROG_Goodix_Z_V3.0.21.290_28602_2.exe
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "$_asus::https://dlcdnets.asus.com/pub/ASUS/GamingNB/Image/Driver/BiometricAuthentication/28602/$_asus")
+noextract=("$_asus")
+sha256sums=('SKIP'
+            'bd62ba4b631bb5060fa1fefbe000242646ed7378ff3beddde26f056a37c6e5fb')
+
+_srcdir() { echo "$srcdir/$pkgname-$pkgver"; }
+
+prepare() {
+  cd "$(_srcdir)"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+
+  # Extract the sensor app firmware (GFUSB_GM168SEC_APP_10034) from the
+  # official ASUS driver: 7z payload appended to the installer -> Wbdi.dll
+  # -> {ptr,len} blob. Every stage is checked against a SHA-256 pin.
+  cd "$srcdir"
+  tail -c +$((0x415cc8 + 1)) "$_asus" > asus-payload.7z
+  mkdir -p asus && bsdtar -xf asus-payload.7z -C asus Wbdi.dll
+  echo "a6357a78c14fe1b82e4bad495fdf39d9fbe4af93193a14ee23a250e3f544553d  asus/Wbdi.dll" | sha256sum -c -
+  dd if=asus/Wbdi.dll of=GFUSB_GM168SEC_APP_10034.bin bs=1 skip=$((0xe7d70)) count=26049 status=none
+  echo "0bec6b5292e0a64029cb0f624ae3bfc2a6e6e4ec642e50fd3bd4b60cf574312e  GFUSB_GM168SEC_APP_10034.bin" | sha256sum -c -
+}
+
+build() {
+  cd "$(_srcdir)"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$(_srcdir)"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$(_srcdir)"
+  install -Dm755 target/release/goodix521d "$pkgdir/usr/bin/goodix521d"
+  install -Dm644 packaging/goodix521d.conf "$pkgdir/usr/lib/systemd/system/fprintd.service.d/goodix521d.conf"
+  install -Dm644 "$srcdir/GFUSB_GM168SEC_APP_10034.bin" "$pkgdir/usr/share/goodix521d/GFUSB_GM168SEC_APP_10034.bin"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
